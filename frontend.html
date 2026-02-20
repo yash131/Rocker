@@ -3,574 +3,355 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ROCKER - From Prompt to Production</title>
+<title>ROCKER — From Prompt to Production</title>
 
 <style>
-/* -------------------- RESET -------------------- */
+
 *{margin:0;padding:0;box-sizing:border-box;font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit}
+
+
 :root{
-  --bg0:#05030a;
-  --bg1:#0b0616;
-  --card:rgba(255,255,255,0.045);
-  --card2:rgba(255,255,255,0.06);
+  --bg:#050506;
+  --panel:#0b0b0d;
+  --card:#0f0f12;
   --stroke:rgba(255,255,255,0.12);
+  --stroke2:rgba(255,255,255,0.08);
   --text:#ffffff;
   --muted:rgba(255,255,255,0.70);
-  --muted2:rgba(255,255,255,0.52);
-  --purple:#a855f7;
-  --purple2:#c084fc;
-  --glow:rgba(168,85,247,0.45);
+  --muted2:rgba(255,255,255,0.55);
 }
 
-/* -------------------- BACKGROUND -------------------- */
 body{
   color:var(--text);
   background:
-    radial-gradient(900px 500px at 50% 0%, rgba(168,85,247,0.22), transparent 60%),
-    radial-gradient(700px 500px at 18% 40%, rgba(168,85,247,0.14), transparent 65%),
-    radial-gradient(700px 500px at 82% 60%, rgba(192,132,252,0.10), transparent 65%),
-    linear-gradient(180deg, var(--bg1), var(--bg0));
+    radial-gradient(800px 420px at 50% 0%, rgba(255,255,255,0.08), transparent 60%),
+    radial-gradient(700px 420px at 15% 45%, rgba(255,255,255,0.05), transparent 65%),
+    radial-gradient(700px 420px at 85% 55%, rgba(255,255,255,0.04), transparent 65%),
+    linear-gradient(180deg, #08080a, var(--bg));
   min-height:100vh;
   overflow-x:hidden;
 }
-
-/* subtle star dots (static, CSS only) */
 body::before{
   content:"";
   position:fixed;
   inset:0;
   pointer-events:none;
   background-image:
-    radial-gradient(circle at 20% 30%, rgba(192,132,252,0.28) 1px, transparent 2px),
-    radial-gradient(circle at 70% 20%, rgba(168,85,247,0.20) 1px, transparent 2px),
-    radial-gradient(circle at 40% 70%, rgba(255,255,255,0.12) 1px, transparent 2px),
-    radial-gradient(circle at 85% 80%, rgba(255,255,255,0.10) 1px, transparent 2px);
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.12) 1px, transparent 2px),
+    radial-gradient(circle at 70% 20%, rgba(255,255,255,0.10) 1px, transparent 2px),
+    radial-gradient(circle at 40% 70%, rgba(255,255,255,0.08) 1px, transparent 2px),
+    radial-gradient(circle at 85% 80%, rgba(255,255,255,0.08) 1px, transparent 2px);
   background-size: 260px 260px, 320px 320px, 280px 280px, 360px 360px;
-  opacity:0.55;
+  opacity:0.40;
 }
 
-/* -------------------- LAYOUT -------------------- */
-.container{
-  width:min(1200px, 92%);
-  margin:0 auto;
-}
+.container{width:min(1150px, 92%); margin:0 auto;}
 
-/* -------------------- NAVBAR -------------------- */
 .navbar{
-  position:sticky;
-  top:0;
-  z-index:50;
-  backdrop-filter: blur(12px);
-  background: rgba(7,5,12,0.55);
-  border-bottom:1px solid rgba(255,255,255,0.08);
+  position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(10px);
+  background: rgba(10,10,12,0.65);
+  border-bottom:1px solid var(--stroke2);
 }
-
 .nav-inner{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 0;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 0;
 }
-
 .brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:800;
-  letter-spacing:0.5px;
+  display:flex; align-items:center; gap:10px;
+  font-weight:900; letter-spacing:0.6px;
 }
-
-.brand .mark{
+.mark{
   width:28px;height:28px;border-radius:10px;
-  background:
-    radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,0.20), transparent 60%),
-    linear-gradient(135deg, var(--purple), var(--purple2));
-  box-shadow: 0 0 35px rgba(168,85,247,0.25);
-  position:relative;
+  background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.25));
+  box-shadow: 0 0 28px rgba(255,255,255,0.10);
 }
-.brand .mark::after{
-  content:"";
-  position:absolute; inset:7px;
-  border-radius:8px;
-  border:1px solid rgba(0,0,0,0.35);
-  opacity:0.35;
-}
-
 .nav-links{
-  display:flex;
-  gap:28px;
-  color:var(--muted);
-  font-weight:500;
-  font-size:14px;
+  display:flex; gap:26px;
+  color:var(--muted2); font-size:14px; font-weight:600;
 }
-.nav-links a{transition:0.25s}
+.nav-links a{transition:0.2s}
 .nav-links a:hover{color:#fff}
 
-.nav-actions{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
+.nav-actions{display:flex; align-items:center; gap:12px;}
 .link-btn{
-  color:var(--muted);
+  color:var(--muted2);
   font-size:14px;
   padding:8px 10px;
   border-radius:10px;
 }
 .link-btn:hover{color:#fff;background:rgba(255,255,255,0.06)}
 
+
 .btn{
-  border:none;
-  cursor:pointer;
+  border:none; cursor:pointer;
   padding:10px 16px;
   border-radius:999px;
-  font-weight:700;
-  color:#fff;
-  background: linear-gradient(90deg, var(--purple), var(--purple2));
-  box-shadow: 0 10px 28px rgba(168,85,247,0.24);
-  transition: transform 0.15s, box-shadow 0.2s;
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
+  font-weight:900;
+  background:#fff; color:#000;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  display:inline-flex; align-items:center; gap:10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.55);
 }
-.btn:hover{transform: translateY(-1px); box-shadow: 0 14px 38px rgba(168,85,247,0.28);}
+.btn:hover{transform: translateY(-1px); box-shadow: 0 16px 40px rgba(0,0,0,0.60);}
 .btn:active{transform: translateY(0px);}
 
-.btn .arrow{
-  width:28px;height:28px;border-radius:999px;
-  background: rgba(0,0,0,0.22);
-  border:1px solid rgba(255,255,255,0.12);
-  display:grid;place-items:center;
+.btn.secondary{
+  background: rgba(255,255,255,0.06);
+  color:#fff;
+  border:1px solid var(--stroke);
+  box-shadow:none;
+}
+.btn.secondary:hover{background: rgba(255,255,255,0.10);}
+
+.pill{
+  padding:9px 14px;
+  border-radius:999px;
+  background: rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.10);
+  color:rgba(255,255,255,0.78);
+  font-size:12px;
+  font-weight:800;
+  display:inline-flex;
+  gap:10px;
+  align-items:center;
 }
 
-/* -------------------- HERO -------------------- */
+
 .hero{
   padding:90px 0 40px;
   text-align:center;
   position:relative;
 }
-
-/* purple halo behind hero */
-.hero::before{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:5%;
-  width:900px;
-  height:520px;
-  transform:translateX(-50%);
-  background: radial-gradient(circle, rgba(168,85,247,0.25), transparent 60%);
-  filter: blur(4px);
-  opacity:0.9;
-  z-index:-1;
-}
-
-.badge{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  padding:10px 16px;
-  border-radius:999px;
-  background: rgba(168,85,247,0.10);
-  border:1px solid rgba(168,85,247,0.28);
-  color:rgba(192,132,252,0.95);
-  font-weight:700;
-  font-size:13px;
-  margin-bottom:22px;
-  box-shadow: 0 0 30px rgba(168,85,247,0.10);
-}
-.badge .spark{
-  width:26px;height:26px;border-radius:999px;
-  display:grid;place-items:center;
-  background: rgba(168,85,247,0.18);
-  border:1px solid rgba(168,85,247,0.30);
-}
-
 .hero h1{
-  font-size: clamp(40px, 6.2vw, 78px);
-  line-height:1.02;
-  font-weight:900;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height:1.03;
+  font-weight:1000;
   letter-spacing:-1px;
 }
-.hero h1 .accent{
-  color:var(--purple2);
-  text-shadow: 0 0 32px rgba(168,85,247,0.22);
-}
-
 .hero p{
-  margin:18px auto 0;
+  margin:16px auto 0;
   max-width:760px;
   font-size:16px;
   color:var(--muted2);
-  line-height:1.65;
+  line-height:1.7;
 }
-
 .hero-actions{
-  margin-top:28px;
+  margin-top:26px;
   display:flex;
-  gap:16px;
   justify-content:center;
+  gap:12px;
   flex-wrap:wrap;
 }
-
-.btn.secondary{
-  background: rgba(255,255,255,0.06);
-  border:1px solid rgba(255,255,255,0.12);
-  box-shadow:none;
-}
-.btn.secondary:hover{
-  box-shadow: 0 10px 22px rgba(0,0,0,0.30);
-}
-.play{
-  width:28px;height:28px;border-radius:999px;
-  border:1px solid rgba(255,255,255,0.18);
-  display:grid;place-items:center;
-  background: rgba(0,0,0,0.22);
+.hero-badges{
+  display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
+  margin-bottom:18px;
 }
 
-/* workspace preview block */
+
 .workspace{
-  margin:50px auto 0;
+  margin:46px auto 0;
   width:min(980px, 100%);
-  border-radius:16px;
-  border:1px solid rgba(255,255,255,0.10);
-  background: rgba(8,6,14,0.55);
-  box-shadow: 0 25px 80px rgba(0,0,0,0.55);
+  border-radius:18px;
+  border:1px solid var(--stroke);
+  background: rgba(12,12,14,0.70);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.62);
   overflow:hidden;
-  position:relative;
-}
-.workspace::before{
-  content:"";
-  position:absolute;
-  inset:-1px;
-  background: linear-gradient(90deg, rgba(168,85,247,0.30), transparent 30%, transparent 70%, rgba(192,132,252,0.18));
-  opacity:0.35;
-  pointer-events:none;
 }
 .ws-topbar{
   display:flex;
   align-items:center;
+  justify-content:space-between;
   gap:12px;
-  padding:14px 18px;
+  padding:14px 16px;
   border-bottom:1px solid rgba(255,255,255,0.08);
   background: rgba(255,255,255,0.03);
 }
-.dots{
-  display:flex;gap:8px;margin-right:6px;
-}
+.dots{display:flex;gap:8px;}
 .dot{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,0.16)}
 .dot.red{background:#ff5f57}
 .dot.yellow{background:#febc2e}
 .dot.green{background:#28c840}
-.ws-title{
-  color:rgba(255,255,255,0.70);
-  font-size:13px;
-  letter-spacing:0.2px;
-}
-.ws-body{
-  padding:26px 24px 28px;
-  text-align:left;
-  position:relative;
-}
-.ws-row{
-  display:flex;
-  gap:16px;
-  align-items:flex-start;
-}
+.ws-title{color:rgba(255,255,255,0.65); font-size:13px; font-weight:700;}
+.ws-body{padding:22px 18px 24px; text-align:left;}
+.ws-row{display:flex; gap:14px; align-items:flex-start;}
 .ai-bubble{
   width:44px;height:44px;border-radius:999px;
-  background: rgba(168,85,247,0.18);
-  border:1px solid rgba(168,85,247,0.30);
+  background: rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.14);
   display:grid;place-items:center;
-  font-weight:900;
+  font-weight:1000;
   color:rgba(255,255,255,0.92);
 }
-.terminal{
-  flex:1;
-  padding:10px 0 0;
-}
+.terminal{flex:1; padding:6px 0 0;}
 .line{
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size:14px;
-  line-height:1.75;
-  color:rgba(255,255,255,0.70);
+  font-size:14px; line-height:1.75;
+  color:rgba(255,255,255,0.72);
 }
-.ok{color:#4ade80}
-.run{color:rgba(192,132,252,0.90)}
-/* tiny fake caret */
+.ok{color:#fff}
+.dim{color:rgba(255,255,255,0.55)}
 .caret{
   display:inline-block;
   width:8px;height:14px;
-  background: rgba(192,132,252,0.75);
+  background: rgba(255,255,255,0.75);
   margin-left:6px;
   vertical-align:middle;
   border-radius:2px;
-  opacity:0.7;
+  opacity:0.6;
 }
 
-/* -------------------- SECTION TITLES -------------------- */
-.section{
-  padding:78px 0;
-}
-.section-title{
-  text-align:center;
-}
+
+.section{padding:78px 0;}
+.section-title{text-align:center;}
 .section-title h2{
-  font-size: clamp(28px, 4vw, 52px);
+  font-size: clamp(26px, 3.6vw, 46px);
   letter-spacing:-0.8px;
-  font-weight:900;
+  font-weight:1000;
 }
-.section-title p{
-  margin-top:10px;
-  color:var(--muted2);
-}
+.section-title p{margin-top:10px;color:var(--muted2);}
 
-/* -------------------- FEATURE GRID -------------------- */
+
 .grid{
-  margin-top:44px;
+  margin-top:40px;
   display:grid;
   grid-template-columns: repeat(3, 1fr);
-  gap:26px;
+  gap:18px;
 }
 .card{
-  position:relative;
-  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
   border:1px solid rgba(255,255,255,0.10);
   border-radius:18px;
-  padding:26px 24px;
-  overflow:hidden;
+  padding:22px 20px;
   transition: 0.22s transform, 0.22s border-color, 0.22s box-shadow;
-}
-.card::before{
-  content:"";
-  position:absolute;
-  right:-40px;
-  top:-40px;
-  width:140px;height:140px;
-  background: radial-gradient(circle, rgba(168,85,247,0.25), transparent 60%);
-  filter: blur(2px);
-  opacity:0.65;
 }
 .card:hover{
   transform: translateY(-6px);
-  border-color: rgba(168,85,247,0.40);
-  box-shadow: 0 18px 46px rgba(0,0,0,0.45);
+  border-color: rgba(255,255,255,0.20);
+  box-shadow: 0 18px 46px rgba(0,0,0,0.55);
 }
 .icon{
-  width:46px;height:46px;border-radius:14px;
+  width:44px;height:44px;border-radius:14px;
   display:grid;place-items:center;
-  background: rgba(168,85,247,0.14);
-  border:1px solid rgba(168,85,247,0.26);
-  box-shadow: 0 0 30px rgba(168,85,247,0.10);
-  margin-bottom:14px;
+  background: rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.12);
+  margin-bottom:12px;
+  font-weight:900;
 }
-.card h3{
-  font-size:18px;
-  font-weight:800;
-}
-.card p{
-  margin-top:10px;
-  color:var(--muted2);
-  line-height:1.6;
-  font-size:14px;
-}
+.card h3{font-size:17px;font-weight:1000;}
+.card p{margin-top:8px;color:var(--muted2);line-height:1.6;font-size:14px;}
 
-/* -------------------- HOW IT WORKS -------------------- */
 .steps{
-  margin-top:44px;
+  margin-top:40px;
   display:grid;
-  grid-template-columns: 1fr 1fr;
-  gap:26px;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap:18px;
   align-items:start;
 }
 .timeline{
-  position:relative;
-  padding:18px 0 18px 34px;
+  padding:18px;
   border-radius:18px;
   background: rgba(255,255,255,0.03);
   border:1px solid rgba(255,255,255,0.10);
 }
-.timeline::before{
-  content:"";
-  position:absolute;
-  left:18px; top:22px; bottom:22px;
-  width:2px;
-  background: linear-gradient(180deg, rgba(168,85,247,0.85), rgba(168,85,247,0.10));
-}
 .step{
-  position:relative;
-  padding:18px 18px 18px 18px;
-  margin-left:10px;
+  padding:16px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
 }
-.step::before{
-  content:attr(data-n);
-  position:absolute;
-  left:-34px;
-  top:18px;
-  width:28px;height:28px;border-radius:999px;
-  display:grid;place-items:center;
-  background: rgba(10,8,18,0.85);
-  border:1px solid rgba(168,85,247,0.45);
-  color:rgba(192,132,252,0.95);
-  font-weight:900;
-  box-shadow: 0 0 26px rgba(168,85,247,0.15);
-}
-.step h4{
-  font-size:16px;
-  font-weight:900;
-}
-.step p{
-  margin-top:8px;
-  color:var(--muted2);
-  font-size:14px;
-  line-height:1.6;
-}
+.step + .step{margin-top:12px;}
+.step h4{font-size:15px;font-weight:1000;}
+.step p{margin-top:6px;color:var(--muted2);font-size:14px;line-height:1.6;}
 
-/* right-side panel similar glow */
 .sidepanel{
   border-radius:18px;
   border:1px solid rgba(255,255,255,0.10);
-  background: radial-gradient(500px 220px at 50% 0%, rgba(168,85,247,0.18), transparent 65%),
-              rgba(255,255,255,0.03);
-  padding:22px;
+  background: rgba(255,255,255,0.03);
+  padding:20px;
 }
-.sidepanel h3{
-  font-size:18px;
-  font-weight:900;
-}
-.sidepanel p{
-  margin-top:10px;
-  color:var(--muted2);
-  line-height:1.6;
-  font-size:14px;
-}
-.pill-list{
-  margin-top:16px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-.pill{
-  padding:8px 12px;
-  border-radius:999px;
+.sidepanel h3{font-size:17px;font-weight:1000;}
+.sidepanel p{margin-top:10px;color:var(--muted2);line-height:1.6;font-size:14px;}
+.pill-list{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;}
+.pill2{
+  padding:8px 12px;border-radius:999px;
   background: rgba(255,255,255,0.05);
   border:1px solid rgba(255,255,255,0.10);
-  color:rgba(255,255,255,0.72);
-  font-size:12px;
+  color:rgba(255,255,255,0.74);
+  font-size:12px;font-weight:800;
 }
 
-/* -------------------- PRICING -------------------- */
+
 .pricing{
-  margin-top:44px;
+  margin-top:40px;
   display:grid;
   grid-template-columns: repeat(3, 1fr);
-  gap:26px;
+  gap:18px;
 }
 .plan{
-  position:relative;
   border-radius:18px;
   border:1px solid rgba(255,255,255,0.10);
-  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
-  padding:28px 24px;
-  overflow:hidden;
+  background: rgba(255,255,255,0.03);
+  padding:24px 20px;
   transition:0.22s;
+  position:relative;
+  overflow:hidden;
 }
-.plan:hover{transform:translateY(-6px);border-color:rgba(168,85,247,0.40)}
+.plan:hover{transform:translateY(-6px);border-color:rgba(255,255,255,0.22)}
 .plan .tag{
-  position:absolute;
-  top:14px;
-  left:50%;
-  transform:translateX(-50%);
-  padding:7px 12px;
-  border-radius:999px;
-  background: rgba(168,85,247,0.16);
-  border:1px solid rgba(168,85,247,0.28);
-  color:rgba(192,132,252,0.95);
-  font-size:12px;
-  font-weight:800;
+  position:absolute; top:14px; right:14px;
+  padding:6px 10px;border-radius:999px;
+  background:#fff; color:#000;
+  font-size:11px;font-weight:1000;
 }
-.plan h3{font-size:18px;font-weight:900;margin-top:6px}
+.plan h3{font-size:18px;font-weight:1000;margin-top:6px}
 .price{
-  margin-top:14px;
-  font-size:56px;
-  font-weight:900;
-  color:var(--purple2);
+  margin-top:12px;
+  font-size:46px;
+  font-weight:1000;
   letter-spacing:-1px;
 }
-.per{font-size:14px;color:var(--muted2);font-weight:600}
-.list{
-  margin-top:18px;
-  display:grid;
-  gap:10px;
-  color:rgba(255,255,255,0.72);
-  font-size:14px;
-}
-.item{
-  display:flex;gap:10px;align-items:flex-start;
-}
+.per{font-size:14px;color:var(--muted2);font-weight:700}
+.list{margin-top:14px;display:grid;gap:10px;color:rgba(255,255,255,0.74);font-size:14px;}
+.item{display:flex;gap:10px;align-items:flex-start;}
 .star{
   width:18px;height:18px;border-radius:6px;
-  background: rgba(168,85,247,0.18);
-  border:1px solid rgba(168,85,247,0.28);
+  background: rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.12);
   display:grid;place-items:center;
   font-size:12px;
   margin-top:1px;
 }
-.plan .cta{
-  margin-top:22px;
-  width:100%;
-  justify-content:center;
-}
+.plan .cta{margin-top:18px;width:100%;justify-content:center;}
 .plan.pro{
-  background:
-    radial-gradient(520px 280px at 50% 0%, rgba(168,85,247,0.24), transparent 60%),
-    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
-  border-color: rgba(168,85,247,0.30);
-  box-shadow: 0 24px 72px rgba(0,0,0,0.50);
-}
-.plan.pro .cta{
-  background: linear-gradient(90deg, var(--purple), var(--purple2));
+  border-color: rgba(255,255,255,0.22);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
 }
 
-/* -------------------- BIG CTA -------------------- */
+
 .big-cta{
-  margin:70px 0 30px;
+  margin:64px 0 10px;
   border-radius:22px;
-  border:1px solid rgba(168,85,247,0.25);
-  background:
-    radial-gradient(700px 320px at 50% 0%, rgba(168,85,247,0.26), transparent 65%),
-    rgba(255,255,255,0.03);
-  padding:56px 26px;
+  border:1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.03);
+  padding:54px 20px;
   text-align:center;
-  position:relative;
-  overflow:hidden;
-}
-.big-cta::before{
-  content:"";
-  position:absolute;
-  inset:-2px;
-  background: linear-gradient(90deg, rgba(168,85,247,0.25), transparent 30%, transparent 70%, rgba(192,132,252,0.18));
-  opacity:0.25;
-  pointer-events:none;
 }
 .big-cta h2{
-  font-size: clamp(28px, 4vw, 54px);
-  font-weight:900;
+  font-size: clamp(26px, 3.8vw, 48px);
+  font-weight:1000;
   letter-spacing:-1px;
 }
 .big-cta p{
-  margin:12px auto 0;
+  margin:10px auto 0;
   max-width:720px;
   color:var(--muted2);
   line-height:1.7;
 }
-.big-cta .btn{
-  margin-top:22px;
-}
 
-/* -------------------- FOOTER -------------------- */
+
 .footer{
   padding:28px 0 44px;
   border-top:1px solid rgba(255,255,255,0.08);
@@ -583,15 +364,10 @@ body::before{
   gap:16px;
   flex-wrap:wrap;
 }
-.footer-links{
-  display:flex;
-  gap:22px;
-  color:rgba(255,255,255,0.55);
-  font-size:13px;
-}
+.footer-links{display:flex;gap:18px;color:rgba(255,255,255,0.55);font-size:13px;}
 .footer-links a:hover{color:#fff}
 
-/* -------------------- RESPONSIVE -------------------- */
+
 @media (max-width: 980px){
   .nav-links{display:none;}
   .grid{grid-template-columns:1fr 1fr;}
@@ -601,7 +377,7 @@ body::before{
 @media (max-width: 560px){
   .hero{padding:78px 0 30px}
   .grid{grid-template-columns:1fr;}
-  .price{font-size:50px}
+  .price{font-size:42px}
 }
 
 </style>
@@ -609,7 +385,7 @@ body::before{
 
 <body>
 
-<!-- NAV -->
+
 <header class="navbar">
   <div class="container">
     <div class="nav-inner">
@@ -627,38 +403,35 @@ body::before{
 
       <div class="nav-actions">
         <a class="link-btn" href="#">Log In</a>
-        <button class="btn">
-          Get Started
-          <span class="arrow">→</span>
-        </button>
+        <button class="btn">Get Started</button>
       </div>
     </div>
   </div>
 </header>
 
-<!-- HERO -->
+
 <section class="hero">
   <div class="container">
 
-    <div class="badge">
-      <span class="spark">✦</span>
-      Powered by Multi-Agent AI
+    <div class="hero-badges">
+      <div class="pill">✦ Multi-Agent AI</div>
+      <div class="pill">⚡ One-click Deploy</div>
+      <div class="pill">🛡 Secure by Default</div>
     </div>
 
-    <h1>From Prompt to <span class="accent">Production</span></h1>
+    <h1>From Prompt to Production</h1>
 
     <p>
-      Transform your ideas into fully deployed applications using AI.
-      Describe what you want to build, and watch ROCKER generate, debug,
-      and deploy your code automatically.
+      Transform your ideas into deployed applications. Describe what you want to build,
+      and ROCKER generates, fixes, and ships your product—fast.
     </p>
 
     <div class="hero-actions">
-      <button class="btn">Start Building Free <span class="arrow">↗</span></button>
-      <button class="btn secondary"><span class="play">▶</span> Watch Demo</button>
+      <button class="btn">Start Building Free</button>
+      <button class="btn secondary">Watch Demo</button>
     </div>
 
-    <!-- Workspace preview -->
+    
     <div class="workspace">
       <div class="ws-topbar">
         <div class="dots">
@@ -666,7 +439,8 @@ body::before{
           <div class="dot yellow"></div>
           <div class="dot green"></div>
         </div>
-        <div class="ws-title">ROCKER — Project Workspace</div>
+        <div class="ws-title">ROCKER — Workspace</div>
+        <div style="color:rgba(255,255,255,0.45);font-size:12px;font-weight:700;">LIVE</div>
       </div>
 
       <div class="ws-body">
@@ -674,10 +448,10 @@ body::before{
           <div class="ai-bubble">AI</div>
           <div class="terminal">
             <div class="line">Building your e-commerce platform...</div>
-            <div class="line ok">✓ Created React frontend with Tailwind CSS</div>
-            <div class="line ok">✓ Generated Express.js backend with database</div>
-            <div class="line ok">✓ Implemented user authentication</div>
-            <div class="line run">→ Generating product catalog API...<span class="caret"></span></div>
+            <div class="line ok">✓ React + Tailwind UI generated</div>
+            <div class="line ok">✓ API + DB schema scaffolded</div>
+            <div class="line ok">✓ Auth flow implemented</div>
+            <div class="line dim">→ Generating product catalog endpoints<span class="caret"></span></div>
           </div>
         </div>
       </div>
@@ -686,112 +460,111 @@ body::before{
   </div>
 </section>
 
-<!-- FEATURES -->
+
 <section id="features" class="section">
   <div class="container">
     <div class="section-title">
-      <h2>Enterprise-Grade Features</h2>
-      <p>Everything you need to build, test, and deploy production applications</p>
+      <h2>Enterprise Features</h2>
+      <p>Minimal UI. Maximum shipping speed.</p>
     </div>
 
     <div class="grid">
       <div class="card">
         <div class="icon">⌘</div>
         <h3>Natural Language to Code</h3>
-        <p>Describe your app in plain English. Our AI agents translate it into production-ready code.</p>
+        <p>Describe your product in plain English. ROCKER turns it into production-ready code.</p>
       </div>
 
       <div class="card">
         <div class="icon">⟐</div>
-        <h3>Multi-Agent AI System</h3>
-        <p>Specialized agents collaborate: Planner, Architect, Generator, Debugger, Deployment, Optimization.</p>
+        <h3>Multi-Agent Workflow</h3>
+        <p>Planner, Architect, Generator, Debugger, and Deployer collaborate for clean output.</p>
       </div>
 
       <div class="card">
         <div class="icon">⛁</div>
         <h3>Full-Stack Generation</h3>
-        <p>Generate complete applications with frontend, backend, database schemas, and API endpoints.</p>
+        <p>Frontend, backend, DB schemas, APIs—generated with best practices.</p>
       </div>
 
       <div class="card">
         <div class="icon">☁</div>
         <h3>One-Click Deploy</h3>
-        <p>Deploy instantly to the cloud with autoscaling and SSL certificates built-in.</p>
+        <p>Instant cloud deployment with scalable setup and HTTPS-ready workflows.</p>
       </div>
 
       <div class="card">
         <div class="icon">🛡</div>
-        <h3>Enterprise Security</h3>
-        <p>Best practices by default: input validation, auth flows, and secure patterns.</p>
+        <h3>Security by Default</h3>
+        <p>Validation, auth flows, safe patterns, and clean structure out of the box.</p>
       </div>
 
       <div class="card">
         <div class="icon">⚡</div>
-        <h3>Real-time Collaboration</h3>
-        <p>Review, edit, and enhance your app with AI assistance—fast iterations, fewer bugs.</p>
+        <h3>Fast Iteration</h3>
+        <p>Ship changes quickly with a simple review loop and fewer bugs.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
+
 <section id="how" class="section">
   <div class="container">
     <div class="section-title">
-      <h2>How ROCKER Works</h2>
-      <p>Five simple steps from idea to deployed application</p>
+      <h2>How it Works</h2>
+      <p>Simple workflow: prompt → plan → generate → review → deploy</p>
     </div>
 
     <div class="steps">
       <div class="timeline">
-        <div class="step" data-n="1">
-          <h4>Describe Your Vision</h4>
-          <p>Enter a natural language prompt describing the application you want to build.</p>
+        <div class="step">
+          <h4>1. Describe</h4>
+          <p>Write a prompt describing your app.</p>
         </div>
-        <div class="step" data-n="2">
-          <h4>AI Plans Architecture</h4>
-          <p>Planner and Architect agents analyze your prompt and create a detailed blueprint.</p>
+        <div class="step">
+          <h4>2. Plan</h4>
+          <p>Agents design architecture and tasks.</p>
         </div>
-        <div class="step" data-n="3">
-          <h4>Code Generation</h4>
-          <p>The Code Generator creates production-ready files with best practices built in.</p>
+        <div class="step">
+          <h4>3. Generate</h4>
+          <p>Production code and files are created.</p>
         </div>
-        <div class="step" data-n="4">
-          <h4>Review & Customize</h4>
-          <p>Use the integrated editor to review, modify, and perfect your application.</p>
+        <div class="step">
+          <h4>4. Review</h4>
+          <p>Edit and refine inside the workspace.</p>
         </div>
-        <div class="step" data-n="5">
-          <h4>Deploy to Cloud</h4>
-          <p>Click deploy and your app goes live instantly with a unique URL.</p>
+        <div class="step">
+          <h4>5. Deploy</h4>
+          <p>Go live instantly with a single click.</p>
         </div>
       </div>
 
       <div class="sidepanel">
-        <h3>What you get out of the box</h3>
+        <h3>Included by default</h3>
         <p>
-          A clean workflow: prompt → plan → generate → review → deploy.
-          Built for teams that want speed without sacrificing production quality.
+          Built for teams who want speed without messy output.
+          You get structure, security, and a clean developer experience.
         </p>
         <div class="pill-list">
-          <div class="pill">Auth templates</div>
-          <div class="pill">API scaffolding</div>
-          <div class="pill">Deploy pipeline</div>
-          <div class="pill">Security checks</div>
-          <div class="pill">Error debugging</div>
-          <div class="pill">Performance tuning</div>
+          <div class="pill2">Auth templates</div>
+          <div class="pill2">API scaffolding</div>
+          <div class="pill2">Deploy pipeline</div>
+          <div class="pill2">Security checks</div>
+          <div class="pill2">Debug assistance</div>
+          <div class="pill2">Performance tuning</div>
         </div>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- PRICING -->
+
 <section id="pricing" class="section">
   <div class="container">
     <div class="section-title">
-      <h2>Simple, Transparent Pricing</h2>
-      <p>Start free and scale as you grow</p>
+      <h2>Pricing</h2>
+      <p>Start free. Upgrade when you’re shipping more.</p>
     </div>
 
     <div class="pricing">
@@ -799,65 +572,65 @@ body::before{
         <h3>Starter</h3>
         <div class="price">$0 <span class="per">/month</span></div>
         <div class="list">
-          <div class="item"><span class="star">✦</span>5 projects/month</div>
-          <div class="item"><span class="star">✦</span>Basic AI generation</div>
-          <div class="item"><span class="star">✦</span>Community support</div>
-          <div class="item"><span class="star">✦</span>1GB storage</div>
+          <div class="item"><span class="star">✓</span>5 projects/month</div>
+          <div class="item"><span class="star">✓</span>Basic generation</div>
+          <div class="item"><span class="star">✓</span>Community support</div>
+          <div class="item"><span class="star">✓</span>1GB storage</div>
         </div>
         <button class="btn secondary cta">Get Started</button>
       </div>
 
       <div class="plan pro">
-        <div class="tag">MOST POPULAR</div>
+        <div class="tag">POPULAR</div>
         <h3>Pro</h3>
         <div class="price">$29 <span class="per">/month</span></div>
         <div class="list">
-          <div class="item"><span class="star">✦</span>Unlimited projects</div>
-          <div class="item"><span class="star">✦</span>Advanced AI agents</div>
-          <div class="item"><span class="star">✦</span>Priority support</div>
-          <div class="item"><span class="star">✦</span>50GB storage</div>
-          <div class="item"><span class="star">✦</span>Custom domains</div>
+          <div class="item"><span class="star">✓</span>Unlimited projects</div>
+          <div class="item"><span class="star">✓</span>Advanced agents</div>
+          <div class="item"><span class="star">✓</span>Priority support</div>
+          <div class="item"><span class="star">✓</span>50GB storage</div>
+          <div class="item"><span class="star">✓</span>Custom domains</div>
         </div>
-        <button class="btn cta">Get Started <span class="arrow">→</span></button>
+        <button class="btn cta">Get Started</button>
       </div>
 
       <div class="plan">
         <h3>Enterprise</h3>
         <div class="price">$99 <span class="per">/month</span></div>
         <div class="list">
-          <div class="item"><span class="star">✦</span>Everything in Pro</div>
-          <div class="item"><span class="star">✦</span>Dedicated support</div>
-          <div class="item"><span class="star">✦</span>Custom integrations</div>
-          <div class="item"><span class="star">✦</span>SLA guarantee</div>
-          <div class="item"><span class="star">✦</span>Team collaboration</div>
+          <div class="item"><span class="star">✓</span>Everything in Pro</div>
+          <div class="item"><span class="star">✓</span>Dedicated support</div>
+          <div class="item"><span class="star">✓</span>Custom integrations</div>
+          <div class="item"><span class="star">✓</span>SLA guarantee</div>
+          <div class="item"><span class="star">✓</span>Team collaboration</div>
         </div>
-        <button class="btn secondary cta">Get Started</button>
+        <button class="btn secondary cta">Contact Sales</button>
       </div>
     </div>
 
     <div class="big-cta" id="contact">
-      <h2>Ready to Build Something Amazing?</h2>
-      <p>Join thousands of developers shipping faster with ROCKER. Start building for free today.</p>
-      <button class="btn">Start Building Now <span class="arrow">→</span></button>
+      <h2>Ready to build?</h2>
+      <p>Ship faster with a clean workflow and production-focused output.</p>
+      <button class="btn">Start Building Now</button>
     </div>
 
   </div>
 </section>
 
-<!-- FOOTER -->
+
 <footer class="footer">
   <div class="container">
     <div class="footer-inner">
-      <div class="brand" style="gap:10px;">
+      <div class="brand">
         <div class="mark"></div>
-        <div style="font-weight:900;">ROCKER</div>
+        <div>ROCKER</div>
       </div>
 
       <div class="footer-links">
-        <a href="#">Contact</a>
         <a href="#">Privacy</a>
         <a href="#">Terms</a>
-        <a href="#">Documentation</a>
+        <a href="#">Docs</a>
+        <a href="#">Support</a>
       </div>
 
       <div>© 2026 ROCKER. All rights reserved.</div>
