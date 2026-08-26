@@ -1,0 +1,65 @@
+.App {
+  min-height: 100vh;
+  background-color: #041C18;
+}
+
+/* Override any default link styles */
+a {
+  text-decoration: none;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible outline */
+:focus-visible {
+  outline: 2px solid #00FF9C;
+  outline-offset: 2px;
+}
+
+/* Remove default button styles */
+button {
+  cursor: pointer;
+}
+
+/* Monaco editor customizations */
+.monaco-editor {
+  background-color: #02100E !important;
+}
+
+.monaco-editor .margin {
+  background-color: #02100E !important;
+}
+
+/* Scrollbar for code editor */
+.monaco-scrollable-element > .scrollbar > .slider {
+  background: rgba(0, 255, 156, 0.3) !important;
+  border-radius: 4px;
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Disable text selection on buttons */
+button {
+  user-select: none;
+}
+
+/* Custom scrollbar for all elements */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #0A2A25 #041C18;
+}

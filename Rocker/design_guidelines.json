@@ -1,0 +1,137 @@
+{
+  "identity": {
+    "name": "ROCKER",
+    "aesthetic": "Premium Futuristic Hacker-Tech",
+    "vibe": "Elite, Autonomous, Powerful, Mysterious",
+    "principles": [
+      "Fusion over Imitation: Mix Cyberpunk aesthetics with Enterprise SaaS reliability.",
+      "Emotion First: Every interaction should feel 'powerful' and 'instant'.",
+      "Content is King: Code and data are the heroes; UI is the cockpit.",
+      "Negative Space: Use deep dark voids to make neon accents pop.",
+      "Contrast: High contrast text for readability, subtle contrast for hierarchy."
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Poppins, sans-serif",
+      "body": "Inter, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "weights": {
+      "heading": "Bold (700) or Black (900)",
+      "body": "Regular (400) or Medium (500)",
+      "code": "Medium (500)"
+    },
+    "tracking": {
+      "heading": "-0.02em (tight)",
+      "overline": "0.2em (wide)"
+    },
+    "rules": [
+      "Use Poppins for all Headings (H1-H6).",
+      "Use Inter for all body text, inputs, and UI labels.",
+      "Use JetBrains Mono for all code snippets, terminal logs, and the Monaco Editor.",
+      "Headings must be Bold or Black weight to stand out against the dark background."
+    ]
+  },
+  "colors": {
+    "palette": {
+      "background": {
+        "default": "#041C18",
+        "paper": "#06211E",
+        "subtle": "#0A2A25"
+      },
+      "foreground": {
+        "default": "#E2E8F0",
+        "muted": "#94A3B8",
+        "inverse": "#041C18"
+      },
+      "primary": {
+        "default": "#00FF9C",
+        "hover": "#33FFAF",
+        "foreground": "#041C18"
+      },
+      "secondary": {
+        "default": "#1A0F2E",
+        "hover": "#2D1B4E",
+        "foreground": "#E2E8F0"
+      },
+      "accent": {
+        "purple": "#7C3AED",
+        "gradient": "linear-gradient(135deg, #00FF9C 0%, #7C3AED 100%)"
+      },
+      "border": {
+        "default": "rgba(0, 255, 156, 0.2)",
+        "active": "#00FF9C"
+      },
+      "status": {
+        "success": "#00FF9C",
+        "error": "#FF3B30",
+        "warning": "#FFD60A",
+        "info": "#007AFF"
+      }
+    },
+    "usage": [
+      "Background: Deep Dark Green (#041C18) is the canvas.",
+      "Primary Action: Neon Green (#00FF9C) for 'Create', 'Deploy', 'Run' buttons.",
+      "Secondary Action: Deep Purple (#1A0F2E) for secondary buttons or active states in nav.",
+      "Borders: Subtle Neon Green (20% opacity) for cards and panels.",
+      "Glows: Use box-shadow with Neon Green or Purple to create 'bioluminescence' effects."
+    ]
+  },
+  "components": {
+    "radius": "0.75rem",
+    "glassmorphism": {
+      "default": "bg-[#041C18]/70 backdrop-blur-md border border-white/10",
+      "heavy": "bg-[#041C18]/90 backdrop-blur-xl border border-white/10",
+      "hover": "hover:bg-white/5 transition-colors duration-200"
+    },
+    "buttons": {
+      "primary": "bg-[#00FF9C] text-[#041C18] hover:bg-[#33FFAF] shadow-[0_0_15px_rgba(0,255,156,0.3)] font-bold rounded-full px-6 py-2 transition-all hover:scale-105",
+      "secondary": "bg-[#1A0F2E] text-white border border-white/10 hover:border-[#00FF9C]/50 hover:text-[#00FF9C] rounded-full px-6 py-2 transition-all",
+      "ghost": "text-slate-400 hover:text-white hover:bg-white/5 rounded-lg px-4 py-2"
+    },
+    "cards": {
+      "default": "bg-[#06211E]/50 border border-[#00FF9C]/20 rounded-xl p-6 hover:border-[#00FF9C]/40 transition-colors",
+      "highlight": "bg-gradient-to-br from-[#1A0F2E] to-[#041C18] border border-[#7C3AED]/30 rounded-xl p-6"
+    },
+    "inputs": {
+      "default": "bg-[#02100E] border border-white/10 focus:border-[#00FF9C] focus:ring-1 focus:ring-[#00FF9C] rounded-lg text-white placeholder:text-slate-600"
+    }
+  },
+  "layout": {
+    "grid": {
+      "dashboard": "grid grid-cols-1 md:grid-cols-12 gap-6",
+      "marketing": "grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12"
+    },
+    "spacing": {
+      "section": "py-20 md:py-32",
+      "container": "px-6 md:px-12 max-w-7xl mx-auto"
+    },
+    "sidebar": {
+      "width": "w-64",
+      "collapsed": "w-16"
+    }
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-out",
+    "hover": "hover:-translate-y-1 hover:shadow-lg",
+    "entrance": "animate-in fade-in slide-in-from-bottom-4 duration-500",
+    "glow": "animate-pulse"
+  },
+  "images": {
+    "hero_bg": "https://images.unsplash.com/photo-1762278805026-9e0e673e5dc4?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "abstract_purple": "https://images.unsplash.com/photo-1766340002961-1b7dabdd3740?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "coding_workspace": "https://images.unsplash.com/photo-1753998943228-73470750c597?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "code_screen": "https://images.unsplash.com/photo-1753998941587-5befe71f4572?crop=entropy&cs=srgb&fm=jpg&q=85"
+  },
+  "universal_guidelines": [
+    "Dark Mode Only: Do not implement a light mode toggle. The brand is strictly dark.",
+    "No Generic Gradients: Use the specific Green-Purple gradient defined in colors.",
+    "Glassmorphism: Use it for panels and overlays to create depth.",
+    "Data-TestID: All interactive elements must have a data-testid attribute.",
+    "Spacing: Use generous padding (p-6, p-8) inside cards.",
+    "Borders: Use subtle 1px borders with low opacity to define edges in the dark.",
+    "Shadows: Use colored shadows (Green/Purple) instead of black shadows for a 'glowing' effect."
+  ],
+  "instructions_to_main_agent": "You are building ROCKER. Use the provided colors and fonts strictly. Implement the 'Glassmorphism' style for the dashboard sidebar and panels. Use the 'Neon Green' for primary actions to guide the user. Ensure the 'Monaco Editor' area feels like a professional IDE (dark, high contrast code). Use the provided image URLs for backgrounds and placeholders."
+}
